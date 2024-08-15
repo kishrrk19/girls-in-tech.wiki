@@ -1,4 +1,4 @@
-# Zooning
+# 1. Zooning
 
 ## Desktop
 * Page accueil  
@@ -12,7 +12,7 @@
 * Page recherche d'écoles  
 ![z-recherche-ecole](https://github.com/user-attachments/assets/dc9ace0a-9f82-4936-a182-52a9ecaf711b)  
 
-# Wireframe
+# 2. Wireframe
 ## Desktop
 * Page accueil  
 ![w-accueil](https://github.com/user-attachments/assets/1219aa24-2d5c-49f8-a20d-9617eda8cff2)  
@@ -24,3 +24,8 @@
 ![w-eleve](https://github.com/user-attachments/assets/411b76e1-bea7-4efd-9cb6-b78912c99d5f)  
 * Page recherche d'écoles  
 ![w-recherche-ecole](https://github.com/user-attachments/assets/82d328e1-f842-42dd-b335-f6f62cf5f9fa)
+
+# 3. Charte graphique
+* Police : 
+* Couleurs : 
+* Logo  
