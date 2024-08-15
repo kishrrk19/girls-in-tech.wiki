@@ -13,6 +13,7 @@
 ![z-recherche-ecole](https://github.com/user-attachments/assets/dc9ace0a-9f82-4936-a182-52a9ecaf711b)  
 
 # Wireframe
+## Desktop
 * Page accueil  
 ![w-accueil](https://github.com/user-attachments/assets/1219aa24-2d5c-49f8-a20d-9617eda8cff2)  
 * Page formulaire de création d'école(formation)  
