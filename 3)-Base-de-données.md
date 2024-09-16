@@ -1,14 +1,29 @@
 # 1. Conception et modélisation de la base de données
 ## Dictionnaires des données
 
-### Entité : formation de l'école
+### Entité : Formations
+
+| Attribut | Type | Longueur/ précision | Obligatoire | Exemple |
+|---|---|---|---|---|
+| **Nom de la formation** | Texte | 200 | Oui | Ingénieur généraliste |
+
+### Entité : Écoles
 
 | Attribut | Type | Longueur/ précision | Obligatoire | Exemple |
 |---|---|---|---|---|
 | **Nom de l'école / Université** | Texte | 200 | Oui | IMT Atlantique |
-| **Nom de la formation** | Texte | 200 | Oui | Ingénieur généraliste |
+
+### Entité : Villes
+
+| Attribut | Type | Longueur/ précision | Obligatoire | Exemple |
+|---|---|---|---|---|
 | **Ville** | Texte | 50 | Oui | Brest | 
-| List des alumnis | Texte | 100 | Non | Stéphanie, Delphine |
+
+### Entité : Alumnis
+
+| Attribut | Type | Longueur/ précision | Obligatoire | Exemple |
+|---|---|---|---|---|
+| **Nom de l'alumni | Texte | 50 | Oui | Stéphanie |
 
 ## Modèle Conceptuel des Données (MCD)
 ![image](https://github.com/user-attachments/assets/88f0f88e-b44e-4119-aa48-ae502d8aac9d)
