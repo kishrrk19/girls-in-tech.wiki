@@ -23,7 +23,7 @@
 
 | Attribut | Type | Longueur/ précision | Obligatoire | Exemple |
 |---|---|---|---|---|
-| **Nom de l'alumni | Texte | 50 | Oui | Stéphanie |
+| **Nom de l'alumni** | Texte | 50 | Oui | Stéphanie |
 
 ## Modèle Conceptuel des Données (MCD)
 ![image](https://github.com/user-attachments/assets/88f0f88e-b44e-4119-aa48-ae502d8aac9d)
