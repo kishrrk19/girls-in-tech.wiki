@@ -104,9 +104,11 @@ CREATE TABLE t_alumnis(
 );
 
 CREATE TABLE t_have(
+   id_have INT GENERATED ALWAYS AS IDENTITY,
    have_school_id INT,
    have_formation_id INT,
-   CONSTRAINT t_have_pkey PRIMARY KEY(have_school_id, have_formation_id),
+   CONSTRAINT t_have_pkey PRIMARY KEY(id_have),
+   CONSTRAINT t_have_ukey UNIQUE(have_school_id, have_formation_id),
    CONSTRAINT t_have_schools_fkey FOREIGN KEY(have_school_id) REFERENCES t_schools(school_id),
    CONSTRAINT t_have_formations_fkey FOREIGN KEY(have_formation_id) REFERENCES t_formations(formation_id)
 );
@@ -116,7 +118,7 @@ CREATE TABLE t_graduate(
    graduate_alumni_id INT,
    CONSTRAINT t_graduate_pkey PRIMARY KEY(graduate_formation_school_id, graduate_alumni_id),
    CONSTRAINT t_graduate_alumnis_fkey FOREIGN KEY(graduate_alumni_id) REFERENCES t_alumnis(alumni_id),
-   CONSTRAINT t_graduate_have_fkey FOREIGN KEY(graduate_formation_school_id) REFERENCES t_have(t_have_pkey)
+   CONSTRAINT t_graduate_have_fkey FOREIGN KEY(graduate_formation_school_id) REFERENCES t_have(id_have)
 );
 
 ```
