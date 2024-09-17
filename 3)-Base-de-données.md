@@ -26,39 +26,99 @@
 | **Nom de l'alumni** | Texte | 50 | Oui | Stéphanie |
 
 ## Modèle Conceptuel des Données (MCD)
-![image](https://github.com/user-attachments/assets/88f0f88e-b44e-4119-aa48-ae502d8aac9d)
+![MCD](https://github.com/user-attachments/assets/66f8072d-0b48-4cdf-aed3-e027dced1cca)
 
 ## Modèle Logique des Données Relationnelle (MLD-R)
-![image](https://github.com/user-attachments/assets/afbd9ac0-a309-4ceb-a52f-f4dd6520641c)
+![MLD-R](https://github.com/user-attachments/assets/e1811ba9-a1eb-4ebb-bae2-a65b711157b3)
 
 ## Modèle Physique des Données (MPD)
 ```sql
-CREATE TABLE t_formation_school(
-   school_name VARCHAR(200),
+CREATE TABLE t_formations(
    formation_name VARCHAR(200),
+   CONSTRAINT t_formations_pkey PRIMARY KEY(formation_name)
+);
+
+CREATE TABLE t_schools(
+   school_name VARCHAR(200),
+   CONSTRAINT t_schools_pkey PRIMARY KEY(school_name)
+);
+
+CREATE TABLE t_cities(
    city VARCHAR(50),
-   list_alumni VARCHAR(100),
-   CONSTRAINT t_formation_school_pkey PRIMARY KEY(school_name, formation_name),
-   CONSTRAINT t_formation_school_fkey FOREIGN KEY(list_alumni) REFERENCES t_list_alumni(list_alumni)
+   CONSTRAINT t_cities_pkey PRIMARY KEY(city)
+);
+
+CREATE TABLE t_alumnis(
+   alumni_name VARCHAR(50),
+   CONSTRAINT t_alumnis_pkey PRIMARY KEY(alumni_name)
+);
+
+CREATE TABLE t_have(
+   school_name VARCHAR(200),
+   formation_name VARCHAR(200)
+);
+
+CREATE TABLE t_graduate(
+    school_name VARCHAR(200),
+   formation_name VARCHAR(200),
+   alumni_name VARCHAR(50)
 );
 ```
 
 # 2. Implémentation de la base de données
 ## Script DDL de la mise en place de la base de données
 ```sql
-DROP TABLE IF EXISTS t_formation_school;
-DROP TABLE IF EXISTS t_list_alumni;
+DROP TABLE IF EXISTS t_formations;
+DROP TABLE IF EXISTS t_schools;
+DROP TABLE IF EXISTS t_cities;
+DROP TABLE IF EXISTS t_alumnis;
+DROP TABLE IF EXISTS t_have;
+DROP TABLE IF EXISTS t_graduate;
 
-CREATE TABLE t_formation_school(
-   id_formation_school INT GENERATED ALWAYS AS IDENTITY,
-   school_name VARCHAR(200) NOT NULL,
+CREATE TABLE t_formations(
+   id_formation INT GENERATED ALWAYS AS IDENTITY,
    formation_name VARCHAR(200) NOT NULL,
-   city VARCHAR(50) NOT NULL,
-   list_alumni VARCHAR(100),
-   CONSTRAINT t_formation_school_pkey PRIMARY KEY(id_formation_school),
-   CONSTRAINT t_formation_school_ukey UNIQUE (school_name, formation_name)
-   --CONSTRAINT t_formation_school_fkey FOREIGN KEY (list_alumni) REFERENCES t_list_alumni(list_alumni)
+   CONSTRAINT t_formations_pkey PRIMARY KEY(id_formation),
+   CONSTRAINT t_formations_ukey UNIQUE (formation_name)
 );
+
+CREATE TABLE t_schools(
+   id_school INT GENERATED ALWAYS AS IDENTITY,
+   school_name VARCHAR(200) NOT NULL,
+   CONSTRAINT t_schools_pkey PRIMARY KEY(id_school),
+   CONSTRAINT t_schools_ukey UNIQUE (school_name)
+);
+
+CREATE TABLE t_cities(
+   id_city INT GENERATED ALWAYS AS IDENTITY,
+   city VARCHAR(50) NOT NULL,
+   CONSTRAINT t_cities_pkey PRIMARY KEY(id_city),
+   CONSTRAINT t_cities_ukey UNIQUE (city)
+);
+
+CREATE TABLE t_alumnis(
+   id_alumni INT GENERATED ALWAYS AS IDENTITY,
+   alumni_name VARCHAR(50) NOT NULL,
+   CONSTRAINT t_alumnis_pkey PRIMARY KEY(id_alumni),
+   CONSTRAINT t_alumnis_ukey UNIQUE (alumni_name)
+);
+
+CREATE TABLE t_have(
+   have_school_id INT,
+   have_formation_id INT,
+   CONSTRAINT t_have_pkey PRIMARY KEY(have_school_id, have_formation_id),
+   CONSTRAINT t_have_schools_fkey FOREIGN KEY(have_school_id) REFERENCES t_schools(school_id),
+   CONSTRAINT t_have_formations_fkey FOREIGN KEY(have_formation_id) REFERENCES t_formations(formation_id)
+);
+
+CREATE TABLE t_graduate(
+   graduate_formation_school_id INT,
+   graduate_alumni_id INT,
+   CONSTRAINT t_graduate_pkey PRIMARY KEY(graduate_formation_school_id, graduate_alumni_id),
+   CONSTRAINT t_graduate_alumnis_fkey FOREIGN KEY(graduate_alumni_id) REFERENCES t_alumnis(alumni_id),
+   CONSTRAINT t_graduate_have_fkey FOREIGN KEY(graduate_formation_school_id) REFERENCES t_have(t_have_pkey)
+);
+
 ```
 ## Script DML d'initialisation des données
 ```sql
