@@ -28,4 +28,8 @@
 # 3. Charte graphique
 * Police : 
 * Couleurs : 
+
+![image](https://github.com/user-attachments/assets/9457a614-42f0-4b65-96e5-12108b39d9cf)
+
+　#FFC1A3 | #F78887 | #883C65 | #0B032F | #78566D
 * Logo  
