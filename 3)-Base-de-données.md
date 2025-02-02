@@ -33,35 +33,31 @@
 
 ## Modèle Physique des Données (MPD)
 ```sql
-CREATE TABLE t_formations(
-   formation_name VARCHAR(200),
-   CONSTRAINT t_formations_pkey PRIMARY KEY(formation_name)
+CREATE TABLE t_cities(
+   name VARCHAR(50),
+   CONSTRAINT t_cities_pkey PRIMARY KEY(name)
 );
 
 CREATE TABLE t_schools(
-   school_name VARCHAR(200),
-   CONSTRAINT t_schools_pkey PRIMARY KEY(school_name)
+   name VARCHAR(200),
+   city_name VARCHAR(50),
+   CONSTRAINT t_schools_pkey PRIMARY KEY(name),
+   CONSTRAINT t_schools_city_fkey FOREIGN KEY(city_name) REFERENCES t_cities(name)
 );
 
-CREATE TABLE t_cities(
-   city VARCHAR(50),
-   CONSTRAINT t_cities_pkey PRIMARY KEY(city)
-);
+CREATE TABLE t_diplomas(
+	name VARCHAR(200),
+	CONSTRAINT t_diplomas_pkey PRIMARY KEY(name)
+	);
 
-CREATE TABLE t_alumnis(
-   alumni_name VARCHAR(50),
-   CONSTRAINT t_alumnis_pkey PRIMARY KEY(alumni_name)
-);
-
-CREATE TABLE t_have(
-   school_name VARCHAR(200),
-   formation_name VARCHAR(200)
-);
-
-CREATE TABLE t_graduate(
-    school_name VARCHAR(200),
-   formation_name VARCHAR(200),
-   alumni_name VARCHAR(50)
+CREATE TABLE t_formations(
+   name VARCHAR(200),
+   school_name VARCHAR(50),
+   diploma_name VARCHAR(50),
+   CONSTRAINT t_formations_schools_fkey FOREIGN KEY(school_name) REFERENCES t_schools(name),
+   CONSTRAINT t_formations_diplomas_fkey FOREIGN KEY(diploma_name) REFERENCES t_diplomas(name),
+   CONSTRAINT t_formations_pkey PRIMARY KEY(name, school_name),
+   CONSTRAINT t_formation_ukey UNIQUE (name, school_name, diploma_name)
 );
 ```
 
